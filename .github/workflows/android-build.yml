@@ -23,6 +23,10 @@ jobs:
 
       - name: Generate Android platform project
         run: flutter create --platforms=android --org com.smartdatapoint --project-name customer .
+      - name: Set Android launcher name
+        run: |
+          sed -i 's/android:label="customer"/android:label="SDP"/' android/app/src/main/AndroidManifest.xml
+          grep -q 'android:label="SDP"' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
